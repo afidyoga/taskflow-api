@@ -1,0 +1,35 @@
+---
+:concurrency: 5
+:max_retries: 3
+:timeout: 25
+
+:queues:
+  - [critical, 10]
+  - [notifications, 5]
+  - [default, 3]
+  - [mailers, 3]
+  - [maintenance, 1]
+
+:scheduler:
+  :enabled: true
+  :rufus_scheduler_options:
+    :max_work_threads: 2
+
+:schedule:
+  task_deadline_reminder:
+    cron: "0 8 * * *"  # Every day at 8 AM UTC
+    class: TaskDeadlineReminderWorker
+    queue: notifications
+    description: "Send deadline reminders for tasks due tomorrow"
+
+  cleanup_expired_tokens:
+    cron: "0 2 * * 0"  # Every Sunday at 2 AM UTC
+    class: CleanupExpiredTokensWorker
+    queue: maintenance
+    description: "Clean up expired JWT tokens"
+
+  refresh_project_stats:
+    cron: "*/30 * * * *"  # Every 30 minutes
+    class: ProjectStatsRefreshAllWorker
+    queue: default
+    description: "Refresh cached project statistics"

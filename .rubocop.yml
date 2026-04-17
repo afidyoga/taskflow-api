@@ -1,0 +1,91 @@
+require:
+  - rubocop-rails
+  - rubocop-rspec
+  - rubocop-performance
+
+AllCops:
+  NewCops: enable
+  TargetRubyVersion: 3.3
+  Exclude:
+    - "db/**/*"
+    - "bin/**/*"
+    - "config/**/*"
+    - "Gemfile"
+    - "node_modules/**/*"
+
+# ── Style ──────────────────────────────────────────────────
+Style/Documentation:
+  Enabled: false
+
+Style/FrozenStringLiteralComment:
+  Enabled: false
+
+Style/StringLiterals:
+  EnforcedStyle: double_quotes
+
+Style/HashSyntax:
+  EnforcedStyle: ruby19
+
+Style/SymbolArray:
+  EnforcedStyle: brackets
+
+# ── Layout ─────────────────────────────────────────────────
+Layout/LineLength:
+  Max: 120
+  AllowedPatterns: ['\A\s*#']
+
+Layout/MultilineMethodCallIndentation:
+  EnforcedStyle: indented_relative_to_receiver
+
+# ── Metrics ────────────────────────────────────────────────
+Metrics/MethodLength:
+  Max: 20
+  Exclude:
+    - "spec/**/*"
+
+Metrics/ClassLength:
+  Max: 150
+
+Metrics/BlockLength:
+  Exclude:
+    - "spec/**/*"
+    - "config/routes.rb"
+
+Metrics/AbcSize:
+  Max: 25
+
+# ── Rails ──────────────────────────────────────────────────
+Rails/Output:
+  Enabled: true
+
+Rails/FindEach:
+  Enabled: true
+
+Rails/HasManyOrHasOneDependent:
+  Enabled: true
+
+Rails/SkipsModelValidations:
+  AllowedMethods:
+    - update_column
+    - update_columns
+    - update_all
+
+# ── RSpec ──────────────────────────────────────────────────
+RSpec/ExampleLength:
+  Max: 25
+
+RSpec/MultipleExpectations:
+  Max: 5
+
+RSpec/NestedGroups:
+  Max: 4
+
+RSpec/LetSetup:
+  Enabled: false
+
+# ── Performance ────────────────────────────────────────────
+Performance/FlatMap:
+  Enabled: true
+
+Performance/RedundantBlockCall:
+  Enabled: true

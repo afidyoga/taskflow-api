@@ -1,0 +1,46 @@
+# Ignore bundler config
+/.bundle
+/vendor/bundle
+
+# Ignore all logfiles and tempfiles
+/log/*
+/tmp/*
+!/log/.keep
+!/tmp/.keep
+
+# Ignore storage
+/storage/*
+!/storage/.keep
+.byebug_history
+
+# Ignore credentials
+.env
+.env.local
+.env.*.local
+config/credentials.yml.enc
+config/master.key
+
+# Mac
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Coverage
+/coverage/
+
+# Docker
+docker-compose.override.yml
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node
+node_modules/
+yarn-error.log
+
+# RSpec
+spec/examples.txt
